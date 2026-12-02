@@ -1,0 +1,30 @@
+
+sitemap occupancy label="Occupancy Prediction System" {
+    Frame label="Machine Learning" {
+        Text item=ML_Accuracy label="Model Metrics"
+    }
+
+    Frame label="Living Room" {
+        Text item=LivingRoom_Prediction label="Occupancy Prediction"
+        Text item=LivingRoom_Telemetry label="Room Telemetry"
+        Switch item=LivingRoom_HVAC label="HVAC"
+        Setpoint item=LivingRoom_Setpoint label="Temperature Setpoint" minValue=16 maxValue=26 step=1
+        Slider item=LivingRoom_Light label="Lighting"
+    }
+
+    Frame label="Bedroom" {
+        Text item=Bedroom_Prediction label="Occupancy Prediction"
+        Text item=Bedroom_Telemetry label="Room Telemetry"
+        Switch item=Bedroom_HVAC label="HVAC"
+        Setpoint item=Bedroom_Setpoint label="Temperature Setpoint" minValue=16 maxValue=26 step=1
+        Slider item=Bedroom_Light label="Lighting"
+    }
+
+    Frame label="Office" {
+        Text item=Office_Prediction label="Occupancy Prediction"
+        Text item=Office_Telemetry label="Room Telemetry"
+        Switch item=Office_HVAC label="HVAC"
+        Setpoint item=Office_Setpoint label="Temperature Setpoint" minValue=16 maxValue=26 step=1
+        Slider item=Office_Light label="Lighting"
+    }
+}

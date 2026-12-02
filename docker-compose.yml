@@ -1,0 +1,61 @@
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: occupancy-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+    networks:
+      - occupancy-net
+
+  openhab:
+    image: openhab/openhab:4.3.6
+    container_name: occupancy-openhab
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "8080:8080"
+    environment:
+      USER_ID: "9001"
+      GROUP_ID: "9001"
+      CRYPTO_POLICY: "unlimited"
+      EXTRA_JAVA_OPTS: "-Duser.timezone=Europe/Kyiv"
+    volumes:
+      - ./openhab/conf:/openhab/conf
+      - openhab_userdata:/openhab/userdata
+      - openhab_addons:/openhab/addons
+    networks:
+      - occupancy-net
+
+  edge-ai:
+    build:
+      context: ./edge-ai
+    container_name: occupancy-edge-ai
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      DATA_DIR: /app/data
+      MODEL_DIR: /app/models
+      TZ: Europe/Kyiv
+    volumes:
+      - ./edge-ai/data:/app/data
+      - ./edge-ai/models:/app/models
+    networks:
+      - occupancy-net
+
+networks:
+  occupancy-net:
+    driver: bridge
+
+volumes:
+  mosquitto_data:
+  openhab_userdata:
+  openhab_addons:

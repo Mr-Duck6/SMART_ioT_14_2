@@ -1,0 +1,43 @@
+
+Bridge mqtt:broker:mosquitto "Local MQTT Broker" [
+    host="mosquitto",
+    port=1883,
+    secure=false
+] {
+    Thing topic living_room "Living Room" {
+        Channels:
+            Type string : telemetry "Telemetry" [
+                stateTopic="home/living_room/telemetry"
+            ]
+            Type string : prediction "Prediction" [
+                stateTopic="home/living_room/prediction"
+            ]
+    }
+
+    Thing topic bedroom "Bedroom" {
+        Channels:
+            Type string : telemetry "Telemetry" [
+                stateTopic="home/bedroom/telemetry"
+            ]
+            Type string : prediction "Prediction" [
+                stateTopic="home/bedroom/prediction"
+            ]
+    }
+
+    Thing topic office "Office" {
+        Channels:
+            Type string : telemetry "Telemetry" [
+                stateTopic="home/office/telemetry"
+            ]
+            Type string : prediction "Prediction" [
+                stateTopic="home/office/prediction"
+            ]
+    }
+
+    Thing topic ml_metrics "ML Metrics" {
+        Channels:
+            Type string : accuracy "Model Accuracy" [
+                stateTopic="home/ml/accuracy"
+            ]
+    }
+}

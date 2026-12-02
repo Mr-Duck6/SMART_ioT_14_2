@@ -1,0 +1,42 @@
+
+Group gOccupancy "Occupancy Prediction"
+
+String LivingRoom_Telemetry "Living Room Telemetry" (gOccupancy) {
+    channel="mqtt:topic:mosquitto:living_room:telemetry"
+}
+
+String LivingRoom_Prediction "Living Room Prediction" (gOccupancy) {
+    channel="mqtt:topic:mosquitto:living_room:prediction"
+}
+
+String Bedroom_Telemetry "Bedroom Telemetry" (gOccupancy) {
+    channel="mqtt:topic:mosquitto:bedroom:telemetry"
+}
+
+String Bedroom_Prediction "Bedroom Prediction" (gOccupancy) {
+    channel="mqtt:topic:mosquitto:bedroom:prediction"
+}
+
+String Office_Telemetry "Office Telemetry" (gOccupancy) {
+    channel="mqtt:topic:mosquitto:office:telemetry"
+}
+
+String Office_Prediction "Office Prediction" (gOccupancy) {
+    channel="mqtt:topic:mosquitto:office:prediction"
+}
+
+String ML_Accuracy "ML Model Metrics" {
+    channel="mqtt:topic:mosquitto:ml_metrics:accuracy"
+}
+
+Switch LivingRoom_HVAC "Living Room HVAC"
+Switch Bedroom_HVAC "Bedroom HVAC"
+Switch Office_HVAC "Office HVAC"
+
+Number LivingRoom_Setpoint "Living Room Setpoint [%.1f °C]"
+Number Bedroom_Setpoint "Bedroom Setpoint [%.1f °C]"
+Number Office_Setpoint "Office Setpoint [%.1f °C]"
+
+Dimmer LivingRoom_Light "Living Room Light [%d %%]"
+Dimmer Bedroom_Light "Bedroom Light [%d %%]"
+Dimmer Office_Light "Office Light [%d %%]"
