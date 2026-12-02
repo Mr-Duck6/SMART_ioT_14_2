@@ -204,9 +204,14 @@ docker compose logs -f openhab
 `http://localhost:8080`
 
 7. Перейти до Basic UI та відкрити sitemap `occupancy`:
+
 `http://localhost:8080/basicui/app?sitemap=occupancy`
 
 Для зупинки системи:
 ```powershell
 docker compose down
 ```
+
+
+## ШІ
+ШІ під час виконання завдання не використовувався. 
